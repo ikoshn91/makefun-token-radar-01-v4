@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — which pre-token protocol is worth farming next</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">◉</span><div><strong>TOKEN RADAR</strong><span class="sub">Pre-token protocols, ranked by what a launch would be worth</span></div></div>
+  <div class="meta" id="meta"></div>
+</header>
+<main>
+  <section class="hero">
+    <h1>Which pre-token protocol is worth farming next?</h1>
+    <p class="lede" id="lede"></p>
+    <div class="facts" id="facts"></div>
+    <aside class="howto" id="howto"></aside>
+  </section>
+  <section class="controls" id="controls">
+    <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search protocols">
+    <select id="cat" aria-label="Filter by category"></select>
+    <select id="chain" aria-label="Filter by chain"></select>
+    <label class="chk"><input id="watch" type="checkbox"> Watchlist only</label>
+    <div class="tabs" role="tablist">
+      <button id="tab-pre" class="tab on" role="tab">Pre-token board</button>
+      <button id="tab-live" class="tab" role="tab">Live tokens</button>
+    </div>
+    <button id="csv" class="btn">Export CSV</button>
+    <button id="sandboxBtn" class="btn">Model sandbox</button>
+  </section>
+  <section class="sandbox" id="sandbox" hidden>
+    <h2>Model sandbox — move a slider, the board recomputes</h2>
+    <p class="fine">The sandbox re-scores every row from its own factors (TVL, fitted multiple, growth, age, launch factor) with the same function the program uses. It proves the board is computed, not a hardcoded list. Defaults are the model's own weights. <span id="sandboxNote"></span></p>
+    <div class="sliders">
+      <label>Growth weight <output id="o-gw">0.50</output><input id="s-gw" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+      <label>Maturity range <output id="o-mr">0.40</output><input id="s-mr" type="range" min="0" max="0.8" step="0.05" value="0.4"></label>
+      <label>Launch strength <output id="o-ls">1.00</output><input id="s-ls" type="range" min="0" max="1" step="0.05" value="1"></label>
+      <button id="sandboxReset" class="btn">Reset</button>
+    </div>
+  </section>
+  <section class="pinned" id="pinned" hidden>
+    <h2>Pinned shortlist</h2>
+    <div id="pinList" class="pinlist"></div>
+  </section>
+  <p class="caption" id="caption"></p>
+  <section class="boardwrap">
+    <table id="board">
+      <thead><tr>
+        <th data-k="rank">#</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+        <th data-k="chains">Chains</th><th data-k="tvl_usd">TVL</th><th data-k="change_7d">7d</th>
+        <th data-k="age_days">Age</th><th data-k="multiple">Multiple</th><th data-k="launch_factor">Launch</th>
+        <th data-k="implied_value_usd">Implied value</th><th data-k="band">Rank band</th><th></th><th></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <table id="livetab" hidden>
+      <thead><tr><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>Market cap</th><th>mcap / TVL</th><th>7d</th></tr></thead>
+      <tbody id="liverows"></tbody>
+    </table>
+  </section>
+  <section class="picks" id="picks">
+    <h2>Top picks — the ten strongest launches on the board</h2>
+    <ol id="pickList" class="picklist"></ol>
+  </section>
+  <section class="compare" id="compare" hidden>
+    <h2>Compare — <span id="cmpTitle"></span></h2>
+    <div id="cmpBody"></div>
+    <button id="cmpClear" class="btn">Clear comparison</button>
+  </section>
+  <section class="model" id="model">
+    <h2>How the value is worked out — model radar-4</h2>
+    <div id="modelBody"></div>
+  </section>
+  <footer class="foot" id="foot"></footer>
+</main>
+<aside id="slideover" class="slideover" hidden aria-label="Protocol detail">
+  <div class="so-head">
+    <div><div class="so-kicker" id="soKicker"></div><h2 id="soTitle"></h2><div class="so-sub" id="soSub"></div></div>
+    <button id="soClose" class="btn" aria-label="Close detail">✕</button>
+  </div>
+  <div class="so-tabs" role="tablist">
+    <button id="soTabModel" class="so-tab on" role="tab">Model</button>
+    <button id="soTabFarm" class="so-tab" role="tab">Farm plan</button>
+    <button id="soTabCompare" class="so-tab" role="tab">Compare</button>
+  </div>
+  <div class="so-body" id="soBody"></div>
+</aside>
+<div id="backdrop" class="backdrop" hidden></div>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
